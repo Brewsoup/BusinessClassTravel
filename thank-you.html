@@ -165,6 +165,11 @@ figcaption.credit::after { content: none; }
 .pane__text p { max-width: 34ch; }
 .pane__body img { width: 100%; height: 100%; object-fit: cover; }
 
+/* two cabins, side by side */
+.cabins { margin-top: var(--gap); row-gap: var(--gap); }
+.cabins figure { grid-column: span 6; height: auto; aspect-ratio: 4 / 3; }
+.cabins img { width: 100%; height: 100%; object-fit: cover; }
+
 /* call: a quiet close on the brand band */
 .call { margin-top: 200px; padding-top: 120px; padding-bottom: 120px; background: var(--sand); color: var(--ink); row-gap: 32px; align-items: end; }
 .call h2 { grid-column: 1 / 7; font-size: var(--h2); font-weight: 500; }
@@ -339,6 +344,11 @@ figcaption.credit::after { content: none; }
       </div>
     </div>
   </section>
+
+  <div class="cabins grid">
+    <figure class="pane__media" data-reveal><img src="/img/cabin-business-window-1620.webp" srcset="/img/cabin-business-window-960.webp 960w, /img/cabin-business-window-1620.webp 1620w" sizes="(min-width: 901px) 50vw, 100vw" width="1620" height="1080" style="object-position: 40% 50%" loading="lazy" alt="A dark leather Business Class seat with a patterned cushion beside a bright window"><a class="credit" href="https://unsplash.com/photos/a-seat-in-an-airplane-with-a-television-on-it-gqzNVd4Ep18?utm_source=business_class_travel&amp;utm_medium=referral">Photo by Frugal Flyer on Unsplash</a></figure>
+    <figure class="pane__media" data-reveal style="--i:1"><img src="/img/cabin-first-suites-1620.webp" srcset="/img/cabin-first-suites-960.webp 960w, /img/cabin-first-suites-1620.webp 1620w" sizes="(min-width: 901px) 50vw, 100vw" width="1620" height="1080" style="object-position: 0% 50%" loading="lazy" alt="First Class suites with white pillows along the windows, under violet and amber cabin light"><figcaption class="credit"><a href="https://commons.wikimedia.org/wiki/File:CX_First_Class_Suites_747.jpg">Photo by Richard Moross on Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped</figcaption></figure>
+  </div>
 
   <section class="call grid" aria-labelledby="call-title">
     <h2 id="call-title" data-reveal>Questions before your fares arrive?</h2>
