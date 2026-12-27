@@ -132,12 +132,18 @@ p, dd { text-wrap: pretty; }
 .card .note { margin: -8px 0 16px; }
 @media (max-width: 480px) { .card .edit__row { grid-template-columns: 1fr; } .card .edit__row .edit__row { grid-template-columns: 1fr 1fr; } }
 
-/* photo credits: one small white link per photo, shown on hover */
-.credit { position: absolute; right: 14px; bottom: 12px; z-index: 2; color: #fff; font-size: 13px; line-height: 1.4; text-decoration: none; opacity: 0; transition: opacity 200ms ease; }
+/* photo credits: small white links, shown on hover; always shown on touch screens, which have no hover */
+.credit { position: absolute; right: 14px; bottom: 12px; z-index: 2; color: #fff; font-size: 13px; line-height: 1.4; text-decoration: none; text-shadow: 0 0 4px rgb(0 0 0 / 0.9), 0 1px 2px rgb(0 0 0 / 0.9); opacity: 0; transition: opacity 200ms ease; }
 .credit::after { content: " \2197"; display: inline-block; opacity: 0; transform: translate(-3px, 2px); transition: opacity 180ms ease, transform 180ms var(--ease); }
-.credit:hover { text-decoration: underline; }
+a.credit:hover { text-decoration: underline; }
 .credit:hover::after, .credit:focus-visible::after { opacity: 1; transform: none; }
-.hero__photo:hover .credit, .pane__media:hover .credit, .credit:focus-visible { opacity: 1; }
+.hero__photo:hover .credit, .pane__media:hover .credit, .credit:focus-visible, .credit:focus-within { opacity: 1; }
+@media (hover: none) { .credit { opacity: 1; } }
+figcaption.credit { left: 14px; text-align: right; }
+figcaption.credit::after { content: none; }
+.credit a { text-decoration: none; }
+.credit a:hover { text-decoration: underline; }
+.credit :focus-visible { outline-color: #fff; }
 .hero__photo .credit { top: 76px; bottom: auto; right: var(--m); }
 .pane__media { position: relative; overflow: hidden; margin: 0; height: 100%; }
 
@@ -314,21 +320,21 @@ p, dd { text-wrap: pretty; }
         <button type="button" aria-expanded="true" aria-controls="p1"><span>Within 24 hours</span></button>
         <div class="pane__body" id="p1">
           <div class="pane__text"><h3>Within 24 hours</h3><p>Your consultant replies with fares from our partner airlines, by email or phone, whichever you prefer.</p></div>
-          <figure class="pane__media"><img src="https://images.unsplash.com/photo-1773738214145-60c47b5f317d?w=900&h=1080&fit=crop&auto=format&q=75" width="900" height="1080" loading="lazy" alt="Travellers working at tables by a tall window at dusk"><a class="credit" href="https://unsplash.com/photos/two-people-sitting-in-a-modern-cafe-at-dusk-yybJSyYg_-4?utm_source=business_class_travel&amp;utm_medium=referral">Photo by Kai Muro on Unsplash</a></figure>
+          <figure class="pane__media"><img src="/img/cabin-passenger-reading-1620.webp" srcset="/img/cabin-passenger-reading-960.webp 960w, /img/cabin-passenger-reading-1620.webp 1620w" sizes="(min-width: 901px) 810px, 100vw" width="1620" height="1080" style="object-position: 40% 50%" loading="lazy" alt="A passenger in a Business Class seat reads a newspaper, a glass of water beside him"><figcaption class="credit"><a href="https://commons.wikimedia.org/wiki/File:EVA_Air_Royal_Laurel_Class_Experience_(15452460993).jpg">Photo by SUPERADRIANME on Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped</figcaption></figure>
         </div>
       </div>
       <div class="pane" style="--c:var(--t2)">
         <button type="button" aria-expanded="false" aria-controls="p2"><span>When you choose</span></button>
         <div class="pane__body" id="p2">
           <div class="pane__text"><h3>When you choose</h3><p>Pick the fare you like and your consultant books your tickets for you. There are no booking fees.</p></div>
-          <figure class="pane__media"><img src="https://images.unsplash.com/photo-1692405245790-a9aba01a4fc3?w=900&h=1080&fit=crop&auto=format&q=75" width="900" height="1080" loading="lazy" alt="Red armchairs in a lounge beneath a domed window"><a class="credit" href="https://unsplash.com/photos/a-room-with-a-lot-of-chairs-and-tables-TyS6oIM1y58?utm_source=business_class_travel&amp;utm_medium=referral">Photo by Kenjiro Yagi on Unsplash</a></figure>
+          <figure class="pane__media"><img src="/img/cabin-seat-pillow-1080.webp" srcset="/img/cabin-seat-pillow-640.webp 640w, /img/cabin-seat-pillow-1080.webp 1080w" sizes="(min-width: 901px) 36vw, 100vw" width="1080" height="1620" style="object-position: 50% 45%" loading="lazy" alt="A teal Business Class seat with a cream pillow beside the window"><a class="credit" href="https://unsplash.com/photos/a-seat-on-an-airplane-with-a-pillow-on-it-8cLutd4Z8QY?utm_source=business_class_travel&amp;utm_medium=referral">Photo by Frugal Flyer on Unsplash</a></figure>
         </div>
       </div>
       <div class="pane" style="--c:var(--t3)">
         <button type="button" aria-expanded="false" aria-controls="p3"><span>Until you land</span></button>
         <div class="pane__body" id="p3">
           <div class="pane__text"><h3>Until you land</h3><p>Every ticket is issued directly by the airline, and the same consultant looks after you until you land.</p></div>
-          <figure class="pane__media"><img src="https://images.unsplash.com/photo-1771694583915-78f9b39fd6d1?w=900&h=1080&fit=crop&auto=format&q=75" width="900" height="1080" loading="lazy" alt="Low sunlight through an aircraft window above the clouds"><a class="credit" href="https://unsplash.com/photos/sunlight-streams-through-airplane-windows-overlooking-clouds-q6wJ3pFWN3Y?utm_source=business_class_travel&amp;utm_medium=referral">Photo by Fabio Sasso on Unsplash</a></figure>
+          <figure class="pane__media"><img src="/img/cabin-champagne-1620.webp" srcset="/img/cabin-champagne-960.webp 960w, /img/cabin-champagne-1620.webp 1620w" sizes="(min-width: 901px) 810px, 100vw" width="1620" height="1080" style="object-position: 50% 50%" loading="lazy" alt="A glass of champagne beside a cabin window in bright sky"><figcaption class="credit"><a href="https://commons.wikimedia.org/wiki/File:BR_852_-_777-35E_-_EVA_AIR_(11975704725).jpg">Photo by Edwin Leong on Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, cropped</figcaption></figure>
         </div>
       </div>
     </div>
