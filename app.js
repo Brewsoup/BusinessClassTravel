@@ -17,7 +17,7 @@ const CONFIG = {
   // DEMO ONLY, for showing the site before a live fare feed is connected. Each day the fare list shows
   // a different selection of the fares in the page, nudges each price by $100 to $200, and dates each
   // one within the last month. Set to false once real fares arrive: the list then shows exactly what
-  // is written in index.html.
+  // is written in index.html. Rows marked data-fixed are real fares and are never changed.
   demoFares: true,
 };
 
@@ -823,6 +823,7 @@ const PHOTOS = {
   LAX: ['losangeles', 900, 506, 'center', 'Los Angeles'],
   MAD: ['madrid', 900, 600, 'center', 'Madrid'],
   MEX: ['mexicocity', 900, 600, 'center', 'Mexico City'],
+  MEL: ['melbourne', 900, 600, 'center', 'Melbourne at night'],
   MIA: ['miami', 900, 605, 'center', 'Miami'],
   MUC: ['munich', 900, 600, 'center', 'Munich'],
   ORD: ['chicago', 900, 506, 'center', 'Chicago'],
@@ -868,7 +869,7 @@ function renderOffers(origin = offerOrigin) {
       ? `<img src="img/${file}.webp" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async" style="object-position:${pos}">`
       : `<img src="https://picsum.photos/id/${CITYSCAPES[[...d.to].reduce((n, c) => n + c.charCodeAt(0), 0) % CITYSCAPES.length]}/800/450" width="800" height="450" alt="" loading="lazy" decoding="async" data-city="${esc(d.toCity)}">`;
     const airline = cells[2].textContent.trim(), cabin = cells[3].querySelector('strong')?.textContent.trim() || 'Business';
-    const price = Number(d.price) ? usd(Number(d.price)) : '';
+    const price = (Number(d.price) ? usd(Number(d.price)) : '') + (d.trip === 'round' ? '<span class="card__trip">round trip</span>' : '');
     const cabinLink = /first/i.test(cabin) ? ' data-cabin="first"' : '';
     return `<article class="card" data-reveal style="--i:${i + 1}">
       <div class="card__img">${img}${d.saving ? `<span class="card__tag">Save ${esc(d.saving)}</span>` : ''}</div>
@@ -916,6 +917,7 @@ const usd = (n) => `$${n.toLocaleString('en-US')}<small class="cur"> USD</small>
 function demoFares(body, rand) {
   const today = startOfDay(new Date());
   for (const r of $$('tr', body)) {
+    if (r.hasAttribute('data-fixed')) continue; // a real fare: always listed, at exactly the price written
     // About three in four fares show each day; our Asia Pacific departures always stay for the offers.
     if (!r.hasAttribute('data-keep') && rand() < 0.25) { r.remove(); continue; }
     if (!r.dataset.base) r.dataset.base = r.dataset.price;
