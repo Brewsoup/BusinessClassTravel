@@ -869,7 +869,7 @@ function renderOffers(origin = offerOrigin) {
       ? `<img src="img/${file}.webp" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async" style="object-position:${pos}">`
       : `<img src="https://picsum.photos/id/${CITYSCAPES[[...d.to].reduce((n, c) => n + c.charCodeAt(0), 0) % CITYSCAPES.length]}/800/450" width="800" height="450" alt="" loading="lazy" decoding="async" data-city="${esc(d.toCity)}">`;
     const airline = cells[2].textContent.trim(), cabin = cells[3].querySelector('strong')?.textContent.trim() || 'Business';
-    const price = (Number(d.price) ? usd(Number(d.price)) : '') + (d.trip === 'round' ? '<span class="card__trip">round trip</span>' : '');
+    const price = Number(d.price) ? `${usd(Number(d.price))}<span class="card__trip">round trip</span>` : '';
     const cabinLink = /first/i.test(cabin) ? ' data-cabin="first"' : '';
     return `<article class="card" data-reveal style="--i:${i + 1}">
       <div class="card__img">${img}${d.saving ? `<span class="card__tag">Save ${esc(d.saving)}</span>` : ''}</div>
